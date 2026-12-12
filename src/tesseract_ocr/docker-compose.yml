@@ -10,7 +10,14 @@ services:
       - .:/home/appuser/tesseract_ocr
     restart: unless-stopped
     healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:80/health"]
+      # The slim image has no curl
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://localhost:80/health', timeout=5)",
+        ]
       interval: 30s
       timeout: 10s
       retries: 3
