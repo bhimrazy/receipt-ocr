@@ -1,4 +1,8 @@
 import json
+import re
+
+# A reply wrapped in a Markdown code block, with or without a language tag
+_CODE_BLOCK = re.compile(r"^```[a-zA-Z0-9]*\s*\n?(.*?)\s*```$", re.DOTALL)
 
 
 class ReceiptParser:
@@ -6,14 +10,19 @@ class ReceiptParser:
 
     def parse(self, response: str) -> dict:
         """Parse the LLM's response and return a JSON object."""
+        response = (response or "").strip()
+        match = _CODE_BLOCK.match(response)
+        if match:
+            response = match.group(1)
         try:
-            # The response is often wrapped in a code block
-            response = response.strip()
-            if response.startswith("```json"):
-                response = response[7:-4]
-            elif response.startswith("```"):
-                response = response[3:-3]
             return json.loads(response)
         except json.JSONDecodeError:
-            # Handle the case where the response is not valid JSON
-            return {"error": "The LLM's response was not valid JSON."}
+            pass
+        # Fall back to the outermost object, for replies with text around it
+        start, end = response.find("{"), response.rfind("}")
+        if 0 <= start < end:
+            try:
+                return json.loads(response[start : end + 1])
+            except json.JSONDecodeError:
+                pass
+        return {"error": "The LLM's response was not valid JSON."}

@@ -1,7 +1,7 @@
 import base64
 import io
 from typing import Union
-from PIL import Image
+from PIL import Image, ImageOps
 
 
 def encode_image_to_base64(
@@ -28,6 +28,9 @@ def encode_image_to_base64(
         pil_image = image
     else:
         raise ValueError(f"Unsupported image type: {type(image)}")
+
+    # Phone photos often store rotation in EXIF instead of in the pixels
+    pil_image = ImageOps.exif_transpose(pil_image)
 
     # Convert to RGB if necessary
     if pil_image.mode not in ("RGB", "L"):

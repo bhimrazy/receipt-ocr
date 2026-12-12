@@ -28,6 +28,11 @@ def main():
         default=os.getenv("OPENAI_MODEL", _DEFAULT_OPENAI_MODEL),
         help="The model to use for the LLM.",
     )
+    parser.add_argument(
+        "--temperature",
+        type=float,
+        help="Sampling temperature. Leave unset for models that only accept their default.",
+    )
     parser.add_argument("--api_key", type=str, help="The API key for the LLM provider.")
     parser.add_argument(
         "--base_url", type=str, help="The base URL for the LLM provider."
@@ -61,7 +66,9 @@ def main():
     processor = ReceiptProcessor(provider)
 
     # Process the receipt
-    result = processor.process_receipt(args.image_path, json_schema, args.model)
+    result = processor.process_receipt(
+        args.image_path, json_schema, args.model, temperature=args.temperature
+    )
 
     # Print the result
     print(json.dumps(result, indent=4))
