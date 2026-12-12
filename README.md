@@ -6,11 +6,11 @@
 [![Python versions](https://img.shields.io/pypi/pyversions/receipt-ocr)](https://pypi.org/project/receipt-ocr/)
 [![License](https://img.shields.io/github/license/bhimrazy/receipt-ocr)](https://github.com/bhimrazy/receipt-ocr/blob/main/LICENSE)
 
-> **Don't want to run it yourself?** [ReceiptOCR](https://receipt-ocr.bhimraj.com.np/?utm_source=readme&utm_medium=referral&utm_campaign=receipt-ocr-oss&utm_content=text) is the hosted app: upload receipts, review the fields, export CSV. Free for 50 scans a month, no card needed.
-
-<a href="https://receipt-ocr.bhimraj.com.np/?utm_source=readme&utm_medium=referral&utm_campaign=receipt-ocr-oss&utm_content=banner">
-  <img src="https://raw.githubusercontent.com/bhimrazy/receipt-ocr/main/assets/hosted-app-banner.svg" alt="ReceiptOCR, the hosted web app: a sample receipt and the fields read from it. Start free." width="100%">
-</a>
+<p>
+  <a href="https://receipt-ocr.bhimraj.com.np/?utm_source=readme&utm_medium=referral&utm_campaign=receipt-ocr-oss&utm_content=banner">
+    <img src="https://raw.githubusercontent.com/bhimrazy/receipt-ocr/main/assets/hosted-app-banner.svg" alt="ReceiptOCR, the hosted web app: a sample receipt and the fields read from it. Start free." width="100%">
+  </a>
+</p>
 
 <!-- site:start -->
 Receipt OCR turns a photo of a receipt into structured JSON: merchant, address, date, time, total and line items. It sends the image to a vision model through any OpenAI-compatible API, and it works as a CLI, a Python library or a small web service. A separate Tesseract module reads the raw text without an LLM.
