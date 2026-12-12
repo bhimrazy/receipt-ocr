@@ -10,6 +10,7 @@ Thanks for helping out.
 ## Set up
 
 1. Fork the repo and create a branch.
+
 2. [Install uv](https://docs.astral.sh/uv/getting-started/installation/), then install the project and its dev tools:
 
    ```bash
