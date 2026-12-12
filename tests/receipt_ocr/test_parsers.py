@@ -62,3 +62,19 @@ def test_parse_partial_json(parser):
 """
     parsed = parser.parse(response)
     assert "error" in parsed
+
+
+@pytest.mark.parametrize(
+    "response",
+    [
+        '```JSON\n{"merchant_name": "Test Merchant"}\n```',
+        '  ```json\n{"merchant_name": "Test Merchant"}```  \n',
+        '```json {"merchant_name": "Test Merchant"} ```',
+    ],
+)
+def test_parse_code_block_variants(parser, response):
+    assert parser.parse(response) == {"merchant_name": "Test Merchant"}
+
+
+def test_parse_none(parser):
+    assert "error" in parser.parse(None)

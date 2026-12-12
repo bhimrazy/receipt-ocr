@@ -78,3 +78,27 @@ def test_process_receipt_with_minimal_schema(
 
     # Assert
     assert result == {"key": "value"}
+
+
+def test_process_receipt_passes_temperature_only_when_set(
+    processor, mock_provider, mock_chat_completion
+):
+    mock_provider.get_response.return_value = mock_chat_completion
+
+    processor.process_receipt("dummy_path.png", {}, "gpt-6-luna", temperature=0.2)
+
+    mock_provider.get_response.assert_called_once_with(
+        "dummy_path.png", {}, "gpt-6-luna", None, temperature=0.2
+    )
+
+
+def test_process_receipt_no_content(processor, mock_provider, mock_parser):
+    response = MagicMock()
+    response.choices[0].message.content = None
+    response.choices[0].message.refusal = "I can't help with that."
+    mock_provider.get_response.return_value = response
+
+    result = processor.process_receipt("dummy_path.png", {})
+
+    assert result == {"error": "The model returned no content: I can't help with that."}
+    mock_parser.parse.assert_not_called()

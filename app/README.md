@@ -22,7 +22,7 @@ uv sync --locked
 export OPENAI_API_KEY="your_api_key"
 # Optional:
 # export OPENAI_BASE_URL="https://api.openai.com/v1"
-# export OPENAI_MODEL="gpt-4.1"
+# export OPENAI_MODEL="gpt-6-luna"
 
 uv run fastapi run server.py --port 8000
 ```
@@ -31,7 +31,7 @@ uv run fastapi run server.py --port 8000
 |---|---|---|
 | `OPENAI_API_KEY` | yes | |
 | `OPENAI_BASE_URL` | no | the OpenAI API |
-| `OPENAI_MODEL` | no | `gpt-4.1` |
+| `OPENAI_MODEL` | no | the `receipt-ocr` package default; `.env.example` sets `gpt-6-luna` |
 
 ## Endpoints
 

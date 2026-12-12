@@ -22,6 +22,7 @@ class LLMProvider(ABC):
         json_schema: dict,
         model: str,
         response_format_type: Optional[str] = None,
+        temperature: Optional[float] = None,
     ) -> Any:
         """Get the response from the LLM provider."""
         pass
@@ -42,8 +43,13 @@ class OpenAIProvider(LLMProvider):
         json_schema: dict,
         model: Optional[str] = None,
         response_format_type: Optional[str] = None,
+        temperature: Optional[float] = None,
     ) -> ChatCompletion:
-        """Get the response from the OpenAI API."""
+        """Get the response from the OpenAI API.
+
+        temperature is sent only when set: some models reject any value
+        other than their default.
+        """
         # Encode image to base64 using utility function
         img_str = encode_image_to_base64(image)
 
@@ -72,10 +78,14 @@ class OpenAIProvider(LLMProvider):
         else:
             response_format = {"type": "json_object"}
 
+        optional_params = {}
+        if temperature is not None:
+            optional_params["temperature"] = temperature
+
         response = self.client.chat.completions.create(
             model=model or os.getenv("OPENAI_MODEL", _DEFAULT_OPENAI_MODEL),
             response_format=response_format,
-            temperature=0.2,
+            **optional_params,
             messages=[
                 {
                     "role": "system",

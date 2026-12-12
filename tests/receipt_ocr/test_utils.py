@@ -75,3 +75,17 @@ def test_encode_image_mode_conversion():
     reconstructed = Image.open(io.BytesIO(decoded))
     # Should be converted to RGB
     assert reconstructed.mode == "RGB"
+
+
+def test_encode_image_applies_exif_orientation():
+    # 20x10 pixels, tagged "rotate 90 degrees" (EXIF orientation 6)
+    image = Image.new("RGB", (20, 10), color="white")
+    exif = image.getexif()
+    exif[0x0112] = 6
+    buffer = io.BytesIO()
+    image.save(buffer, format="JPEG", exif=exif)
+
+    encoded = encode_image_to_base64(buffer.getvalue())
+
+    decoded = Image.open(io.BytesIO(base64.b64decode(encoded)))
+    assert decoded.size == (10, 20)
