@@ -19,3 +19,7 @@ dependencies = [
   "python-multipart==0.0.32",
   "receipt-ocr>=0.2.2",
 ]
+
+# Older uv rewrites uv.lock in a different format
+[tool.uv]
+required-version = ">=0.13.13"

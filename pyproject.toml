@@ -47,3 +47,7 @@ version.pattern = '__version__ = "(?P<version>.+)"'
 
 [tool.pytest]
 ini_options.pythonpath = [ "src" ]
+
+# Older uv rewrites uv.lock in a different format
+[tool.uv]
+required-version = ">=0.13.13"
