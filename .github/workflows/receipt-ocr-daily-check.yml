@@ -1,15 +1,10 @@
-name: Receipt OCR Daily Check
+name: Receipt OCR Live Check
+
+# Calls a live model with the repo's own locked code, so it costs API credits:
+# once a week, and by hand before a release.
 on:
-  # push:
-  #   branches: [main]
-  #   paths:
-  #     - "src/receipt_ocr/**"
-  # pull_request:
-  #   branches: [main]
-  # paths:
-  #   - "src/receipt_ocr/**"
   schedule:
-    - cron: "0 0 * * *" # Runs every day at midnight UTC
+    - cron: "0 6 * * 1" # Mondays 06:00 UTC
   workflow_dispatch:
 
 # Read-only token; jobs need nothing more
@@ -17,35 +12,44 @@ permissions:
   contents: read
 
 jobs:
-  build-and-test:
+  live-check:
     runs-on: ubuntu-24.04
+    env:
+      # A boolean only; the key itself is passed to the steps that call the API
+      HAS_API_KEY: ${{ secrets.OPENAI_API_KEY != '' }}
 
     steps:
+      - name: Skip without an API key
+        if: env.HAS_API_KEY != 'true'
+        run: echo "::notice::OPENAI_API_KEY is not set, so the live check is skipped."
+
       - name: Checkout code
+        if: env.HAS_API_KEY == 'true'
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
       - name: Install uv and set Python version
+        if: env.HAS_API_KEY == 'true'
         uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
-          activate-environment: true
           python-version: "3.12"
           enable-cache: false
 
-      - name: Install receipt-ocr
-        run: uv pip install receipt-ocr
+      # uv.lock decides every version; Dependabot applies the 7-day cooldown when it updates the lock
+      - name: Install receipt-ocr from this repo
+        if: env.HAS_API_KEY == 'true'
+        run: uv sync --locked --no-dev
 
-      # Secrets are scoped to the steps that call the API, not to package installation
       - name: Test CLI usage
+        if: env.HAS_API_KEY == 'true'
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           OPENAI_BASE_URL: ${{ secrets.OPENAI_BASE_URL }}
           OPENAI_MODEL: ${{ secrets.OPENAI_MODEL }}
         run: |
-          output=$(receipt-ocr images/receipt.jpg)
+          output=$(uv run --no-sync receipt-ocr images/receipt.jpg)
           echo "$output"
-          # Basic validation: check if output contains expected fields
           if echo "$output" | grep -q "merchant_name"; then
             echo "CLI test passed: structured data extracted"
           else
@@ -54,9 +58,9 @@ jobs:
           fi
 
       - name: Test programmatic usage
+        if: env.HAS_API_KEY == 'true'
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           OPENAI_BASE_URL: ${{ secrets.OPENAI_BASE_URL }}
           OPENAI_MODEL: ${{ secrets.OPENAI_MODEL }}
-        run: |
-          python tests/parity_receipt_ocr/test_response_formats.py
+        run: uv run --no-sync python tests/parity_receipt_ocr/test_response_formats.py
