@@ -281,6 +281,10 @@ For more help, start a [GitHub Discussion](https://github.com/bhimrazy/receipt-o
 
 Contributions are welcome. See [CONTRIBUTING.md](https://github.com/bhimrazy/receipt-ocr/blob/main/CONTRIBUTING.md) for setup, tests and linting.
 
+## Background
+
+Receipt OCR started in December 2023 as a notebook experiment with Gemini, shared in [this LinkedIn post](https://www.linkedin.com/feed/update/urn:li:activity:7145860319150505984/). It has since grown into a CLI, a Python library and an API.
+
 ## Star History
 
 <a href="https://star-history.com/#bhimrazy/receipt-ocr&type=Date">
