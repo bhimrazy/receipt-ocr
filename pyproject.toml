@@ -37,7 +37,7 @@ urls.Homepage = "https://github.com/bhimrazy/receipt-ocr"
 scripts.receipt-ocr = "receipt_ocr.cli:main"
 
 [dependency-groups]
-dev = [ "codecov", "coverage", "pillow", "pytest", "pytest-cov" ]
+dev = [ "coverage==7.16.2", "pytest==9.2.0", "pytest-cov==7.1.0" ]
 
 [tool.hatch]
 build.targets.wheel.packages = [ "src/receipt_ocr" ]
@@ -51,3 +51,5 @@ ini_options.pythonpath = [ "src" ]
 # Older uv rewrites uv.lock in a different format
 [tool.uv]
 required-version = ">=0.13.13"
+# Exact build backend for uv builds (CI and release); pip users building the sdist are not constrained
+build-constraint-dependencies = [ "hatchling==1.33.0" ]
