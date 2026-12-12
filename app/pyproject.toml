@@ -20,6 +20,6 @@ dependencies = [
   "receipt-ocr>=0.2.2",
 ]
 
-# Older uv rewrites uv.lock in a different format
+# uv before 0.13 rewrites uv.lock in a different format; Dependabot bundles 0.13.x
 [tool.uv]
-required-version = ">=0.13.13"
+required-version = ">=0.13"

@@ -45,11 +45,11 @@ metadata.allow-direct-references = true
 version.path = "src/receipt_ocr/__about__.py"
 version.pattern = '__version__ = "(?P<version>.+)"'
 
-[tool.pytest]
-ini_options.pythonpath = [ "src" ]
-
-# Older uv rewrites uv.lock in a different format
+# uv before 0.13 rewrites uv.lock in a different format; Dependabot bundles 0.13.x
 [tool.uv]
-required-version = ">=0.13.13"
+required-version = ">=0.13"
 # Exact build backend for uv builds (CI and release); pip users building the sdist are not constrained
 build-constraint-dependencies = [ "hatchling==1.33.0" ]
+
+[tool.pytest]
+ini_options.pythonpath = [ "src" ]
