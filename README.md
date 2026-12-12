@@ -86,35 +86,32 @@ receipt-ocr images/receipt.jpg
 
 Options: `--schema_path` for a custom JSON schema file, `--temperature` to set the sampling temperature, and `--model`, `--api_key` and `--base_url` to override the environment.
 
-Sample output for [`images/receipt.jpg`](https://github.com/bhimrazy/receipt-ocr/blob/main/images/receipt.jpg):
+Sample output for [`images/receipt.jpg`](https://github.com/bhimrazy/receipt-ocr/blob/main/images/receipt.jpg), a synthetic receipt; exact values vary by model:
 
 ```json
 {
-  "merchant_name": "Saathimart.com",
-  "merchant_address": "Narephat, Kathmandu",
-  "transaction_date": "2024-05-07",
-  "transaction_time": "09:09:00",
-  "total_amount": 185.0,
-  "line_items": [
-    {
-      "item_name": "COLGATE DENTAL",
-      "item_quantity": 1,
-      "item_price": 95.0,
-      "item_total": 95.0
-    },
-    {
-      "item_name": "PATANJALI ANTI",
-      "item_quantity": 1,
-      "item_price": 70.0,
-      "item_total": 70.0
-    },
-    {
-      "item_name": "GODREJ NO 1 SOAP",
-      "item_quantity": 1,
-      "item_price": 20.0,
-      "item_total": 20.0
-    }
-  ]
+    "merchant_name": "SAMPLE BAKERY",
+    "merchant_address": "1 Demo Lane, Sampletown",
+    "transaction_date": "2026-12-12",
+    "transaction_time": "08:42",
+    "total_amount": 13.5,
+    "line_items": [
+        {
+            "item_name": "Sourdough",
+            "item_quantity": 1,
+            "item_price": 4.2
+        },
+        {
+            "item_name": "Croissant",
+            "item_quantity": 2,
+            "item_price": 2.5
+        },
+        {
+            "item_name": "Flat white",
+            "item_quantity": 1,
+            "item_price": 3.3
+        }
+    ]
 }
 ```
 
@@ -253,7 +250,7 @@ python src/tesseract_ocr/main.py -i images/receipt.jpg
 
 Use a well-lit photo where all four edges of the receipt are visible, so the outline can be found:
 
-<img src="https://raw.githubusercontent.com/bhimrazy/receipt-ocr/main/assets/receipt-outline.jpg" alt="A receipt photographed on a wooden table, with its detected outline drawn in green around all four edges" width="300">
+<img src="https://raw.githubusercontent.com/bhimrazy/receipt-ocr/main/assets/receipt-outline.jpg" alt="A sample receipt on a wooden table, with its detected outline drawn in green around all four edges" width="300">
 
 Or run it as a service and post an image to `http://localhost:8000/ocr/`. It uses the same port as the web service above, so stop that one first:
 
@@ -261,7 +258,7 @@ Or run it as a service and post an image to `http://localhost:8000/ocr/`. It use
 docker compose -f src/tesseract_ocr/docker-compose.yml up
 
 curl -X POST "http://localhost:8000/ocr/" \
-  -F "file=@images/paper-cash-sell-receipt-vector-23876532.jpg;type=image/jpeg"
+  -F "file=@images/receipt.jpg;type=image/jpeg"
 ```
 
 <!-- site:end -->
