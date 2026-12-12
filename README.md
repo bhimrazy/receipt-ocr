@@ -1,4 +1,10 @@
-# Receipt OCR: receipt photos to structured JSON
+<div align="center">
+
+# Receipt OCR
+
+**Turn receipt photos into structured JSON with OpenAI-compatible vision models.**
+
+Open source and MIT licensed. A CLI, a Python library and a FastAPI service, running with your own API key.
 
 [![Build Status](https://github.com/bhimrazy/receipt-ocr/actions/workflows/receipt-ocr.yml/badge.svg)](https://github.com/bhimrazy/receipt-ocr/actions/workflows/receipt-ocr.yml)
 [![Code Coverage](https://codecov.io/gh/bhimrazy/receipt-ocr/branch/main/graph/badge.svg)](https://codecov.io/gh/bhimrazy/receipt-ocr)
@@ -6,16 +12,17 @@
 [![Python versions](https://img.shields.io/pypi/pyversions/receipt-ocr)](https://pypi.org/project/receipt-ocr/)
 [![License](https://img.shields.io/github/license/bhimrazy/receipt-ocr)](https://github.com/bhimrazy/receipt-ocr/blob/main/LICENSE)
 
-Open-source receipt OCR for Python. MIT licensed, runs with your own API key.
+<br>
+<br>
 
-<p>
-  <a href="https://receipt-ocr.bhimraj.com.np/?utm_source=readme&utm_medium=referral&utm_campaign=receipt-ocr-oss&utm_content=banner">
-    <picture>
-      <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/bhimrazy/receipt-ocr/main/assets/hosted-app-banner-light.svg">
-      <img src="https://raw.githubusercontent.com/bhimrazy/receipt-ocr/main/assets/hosted-app-banner.svg" alt="ReceiptOCR, a separate hosted web app: a sample receipt next to the fields read from it. Free plan, 50 scans a month, no card." width="720">
-    </picture>
-  </a>
-</p>
+<a href="https://receipt-ocr.bhimraj.com.np/?utm_source=readme&utm_medium=referral&utm_campaign=receipt-ocr-oss&utm_content=banner">
+  <picture>
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/bhimrazy/receipt-ocr/main/assets/hosted-app-banner-light.svg">
+    <img src="https://raw.githubusercontent.com/bhimrazy/receipt-ocr/main/assets/hosted-app-banner.svg" alt="ReceiptOCR, a separate hosted web app: a sample receipt next to the fields read from it. Free plan, 50 scans a month, no card." width="720">
+  </picture>
+</a>
+
+</div>
 
 <!-- site:start -->
 Receipt OCR is a Python library and CLI that turns a photo of a receipt into structured JSON: merchant, address, date, time, total and line items. It sends the image to a vision model through an OpenAI-compatible API (OpenAI, Gemini, Groq and others), and also runs as a small FastAPI service. This repo also holds a separate Tesseract module that reads raw text without an LLM.
@@ -276,33 +283,7 @@ For more help, start a [GitHub Discussion](https://github.com/bhimrazy/receipt-o
 
 ## Contributing
 
-Contributions are welcome. Open an issue first for larger changes.
-
-1. Fork the repo and create a branch.
-2. [Install uv](https://docs.astral.sh/uv/getting-started/installation/), then set up the environment:
-
-   ```bash
-   uv sync
-   ```
-
-3. Run the tests:
-
-   ```bash
-   uv run pytest tests/receipt_ocr
-
-   # The Tesseract module needs Tesseract installed and its own requirements
-   uv pip install -r src/tesseract_ocr/requirements.txt
-   uv run pytest tests/tesseract_ocr
-   ```
-
-4. Lint and format:
-
-   ```bash
-   uvx ruff check .
-   uvx ruff format .
-   ```
-
-5. Open a pull request against `main`.
+Contributions are welcome. See [CONTRIBUTING.md](https://github.com/bhimrazy/receipt-ocr/blob/main/CONTRIBUTING.md) for setup, tests and linting.
 
 ## Star History
 
