@@ -1,6 +1,6 @@
 # Direct dependencies of the Tesseract OCR service. Edit this file, then regenerate the
 # pinned, hashed requirements.txt with a 7-day cooldown (set the date to a week ago):
-#   cd src/tesseract_ocr && uv pip compile requirements.in --universal --python-version 3.10 \
+#   cd src/tesseract_ocr && uv pip compile requirements.in --universal --python-version 3.11 \
 #     --generate-hashes --exclude-newer <YYYY-MM-DD>T00:00:00Z -o requirements.txt
 opencv-python-headless
 imutils

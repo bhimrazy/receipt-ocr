@@ -35,12 +35,12 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-24.04, windows-2025]
-        python-version: ["3.10", "3.11", "3.12", "3.13", "3.14"]
+        python-version: ["3.11", "3.12", "3.13", "3.14"]
         # macOS runners are limited to 5 concurrent jobs per account,
         # so only test the oldest and newest supported Python there
         include:
           - os: macos-26
-            python-version: "3.10"
+            python-version: "3.11"
           - os: macos-26
             python-version: "3.14"
     steps:

@@ -40,7 +40,7 @@ jobs:
         with:
           # Exact uv for every run; bump with the Docker images (no Dependabot support for this input)
           version: "0.13.13"
-          python-version: "3.10"
+          python-version: "3.11"
           enable-cache: false
 
       # A release must publish the version in __about__.py, under tag vX.Y.Z or X.Y.Z
