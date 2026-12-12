@@ -9,7 +9,7 @@ Receipt OCR turns a photo of a receipt into structured JSON: merchant, address, 
 
 Try it in the browser, with nothing to install: [receipt-ocr.bhimraj.com.np](https://receipt-ocr.bhimraj.com.np).
 
-![The Tesseract path in five steps: the original receipt photo, Canny edge detection, the receipt outline found, the cropped receipt, and the raw text Tesseract reads from it](assets/tesseract-pipeline.jpg)
+![The Tesseract path in five steps: the original receipt photo, Canny edge detection, the receipt outline found, the cropped receipt, and the raw text Tesseract reads from it](https://raw.githubusercontent.com/bhimrazy/receipt-ocr/main/assets/tesseract-pipeline.jpg)
 
 ## Features
 
@@ -67,7 +67,7 @@ receipt-ocr images/receipt.jpg
 
 Options: `--schema_path` for a custom JSON schema file, `--model`, `--api_key` and `--base_url` to override the environment.
 
-Sample output for [`images/receipt.jpg`](images/receipt.jpg):
+Sample output for [`images/receipt.jpg`](https://github.com/bhimrazy/receipt-ocr/blob/main/images/receipt.jpg):
 
 ```json
 {
@@ -189,7 +189,7 @@ See OpenAI's [structured outputs guide](https://platform.openai.com/docs/guides/
 
 ### Web service
 
-The [FastAPI service in `app/`](app/) wraps the same processor. From a clone of this repo:
+The [FastAPI service in `app/`](https://github.com/bhimrazy/receipt-ocr/tree/main/app) wraps the same processor. From a clone of this repo:
 
 ```bash
 cp app/.env.example app/.env   # then set OPENAI_API_KEY, and OPENAI_BASE_URL and OPENAI_MODEL if needed
@@ -220,7 +220,7 @@ Interactive API docs are at `http://localhost:8000/docs` while the service runs.
 
 The `receipt_ocr` package (`src/receipt_ocr/`) resizes the image to at most 1080 px on its longest side, sends it to the model with a prompt built from your schema, and parses the JSON in the reply.
 
-The `tesseract_ocr` module (`src/tesseract_ocr/`) takes the steps in the image above: it finds the receipt's outline with OpenCV edge detection, crops and straightens it, and runs Tesseract on the result. It returns raw text, not JSON. More in [its README](src/tesseract_ocr/README.md).
+The `tesseract_ocr` module (`src/tesseract_ocr/`) takes the steps in the image above: it finds the receipt's outline with OpenCV edge detection, crops and straightens it, and runs Tesseract on the result. It returns raw text, not JSON. More in [its README](https://github.com/bhimrazy/receipt-ocr/blob/main/src/tesseract_ocr/README.md).
 
 Run it locally (needs [Tesseract](https://tesseract-ocr.github.io/tessdoc/Installation.html) and `pip install -r src/tesseract_ocr/requirements.txt`):
 
@@ -230,7 +230,7 @@ python src/tesseract_ocr/main.py -i images/receipt.jpg
 
 Use a well-lit photo where all four edges of the receipt are visible, so the outline can be found:
 
-<img src="assets/receipt-outline.jpg" alt="A receipt photographed on a wooden table, with its detected outline drawn in green around all four edges" width="300">
+<img src="https://raw.githubusercontent.com/bhimrazy/receipt-ocr/main/assets/receipt-outline.jpg" alt="A receipt photographed on a wooden table, with its detected outline drawn in green around all four edges" width="300">
 
 Or run it as a service and post an image to `http://localhost:8000/ocr/`:
 
