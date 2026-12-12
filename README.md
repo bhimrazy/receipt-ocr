@@ -2,7 +2,7 @@
 
 # Receipt OCR
 
-**Turn receipt photos into structured JSON with OpenAI-compatible vision models.**
+**Turn receipt photos into structured JSON with vision LLMs.**
 
 Open source and MIT licensed. A CLI, a Python library and a FastAPI service, running with your own API key.
 
