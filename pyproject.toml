@@ -30,6 +30,7 @@ classifiers = [
 dynamic = [ "version" ]
 dependencies = [ "openai==3.65", "pillow==12.3", "python-dotenv==1.2.4" ]
 urls."Bug Tracker" = "https://github.com/bhimrazy/receipt-ocr/issues"
+urls."Hosted app" = "https://receipt-ocr.bhimraj.com.np/?utm_source=pypi&utm_medium=referral&utm_campaign=receipt-ocr-oss"
 urls."Source Code" = "https://github.com/bhimrazy/receipt-ocr"
 urls.Documentation = "https://github.com/bhimrazy/receipt-ocr"
 urls.Download = "https://github.com/bhimrazy/receipt-ocr"
