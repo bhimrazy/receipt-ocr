@@ -29,7 +29,7 @@ python src/tesseract_ocr/main.py -i path/to/receipt.jpg
 
 Use a well-lit photo where all four edges of the receipt are visible, so the outline can be found:
 
-<img src="https://raw.githubusercontent.com/bhimrazy/receipt-ocr/main/assets/receipt-outline.jpg" alt="A receipt photographed on a wooden table, with its detected outline drawn in green around all four edges" width="300">
+<img src="https://raw.githubusercontent.com/bhimrazy/receipt-ocr/main/assets/receipt-outline.jpg" alt="A sample receipt on a wooden table, with its detected outline drawn in green around all four edges" width="300">
 
 ## Run as a service
 

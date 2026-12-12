@@ -1,4 +1,3 @@
-import os
 from fastapi.testclient import TestClient
 from src.tesseract_ocr.app import app
 
@@ -18,13 +17,7 @@ def test_health_check():
 
 
 def test_ocr_receipt_valid_image():
-    # Path to a dummy image for testing
-    image_path = "images/receipt.jpg"
-    if not os.path.exists(image_path):
-        # Fallback if the specific image is not found, though it should exist in the project
-        image_path = "images/main-street-restaurant-receipt.jpeg"
-
-    with open(image_path, "rb") as image_file:
+    with open("images/receipt.jpg", "rb") as image_file:
         response = client.post(
             "/ocr/", files={"file": ("receipt.jpg", image_file, "image/jpeg")}
         )
