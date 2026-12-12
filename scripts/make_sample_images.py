@@ -10,7 +10,6 @@ Needs Tesseract and the Tesseract module's requirements:
     uv run --no-sync python scripts/make_sample_images.py
 """
 
-import os
 from pathlib import Path
 
 import cv2
@@ -27,10 +26,12 @@ MONO_FONTS = [
     "/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf",
     "/System/Library/Fonts/Menlo.ttc",
     "/System/Library/Fonts/Courier.ttc",
+    "C:/Windows/Fonts/consola.ttf",
 ]
 SANS_FONTS = [
     "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
     "/System/Library/Fonts/Helvetica.ttc",
+    "C:/Windows/Fonts/arial.ttf",
 ]
 
 # 34 columns; amounts are right-aligned so the columns line up
@@ -65,9 +66,10 @@ LINES = [
 
 def load_font(candidates, size):
     for path in candidates:
-        if os.path.exists(path):
+        if Path(path).exists():
             return ImageFont.truetype(path, size)
-    return ImageFont.load_default(size)
+    # A proportional fallback would break the receipt's columns
+    raise SystemExit(f"None of these fonts was found: {candidates}")
 
 
 def draw_receipt():
