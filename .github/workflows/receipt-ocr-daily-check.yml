@@ -7,6 +7,11 @@ on:
     - cron: "0 6 * * 1" # Mondays 06:00 UTC
   workflow_dispatch:
 
+# One live run at a time; a newer one replaces a queued or running one
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: true
+
 # Read-only token; jobs need nothing more
 permissions:
   contents: read
