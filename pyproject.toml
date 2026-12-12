@@ -37,7 +37,7 @@ urls.Homepage = "https://github.com/bhimrazy/receipt-ocr"
 scripts.receipt-ocr = "receipt_ocr.cli:main"
 
 [dependency-groups]
-dev = [ "coverage==7.16.2", "pytest==9.2.0", "pytest-cov==7.1.0" ]
+dev = [ "coverage==7.16.2", "pytest==9.2", "pytest-cov==7.1" ]
 
 [tool.hatch]
 build.targets.wheel.packages = [ "src/receipt_ocr" ]
