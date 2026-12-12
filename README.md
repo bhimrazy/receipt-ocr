@@ -1,4 +1,4 @@
-# Receipt OCR Engine
+# Receipt OCR: receipt photos to structured JSON
 
 [![Build Status](https://github.com/bhimrazy/receipt-ocr/actions/workflows/receipt-ocr.yml/badge.svg)](https://github.com/bhimrazy/receipt-ocr/actions/workflows/receipt-ocr.yml)
 [![Code Coverage](https://codecov.io/gh/bhimrazy/receipt-ocr/branch/main/graph/badge.svg)](https://codecov.io/gh/bhimrazy/receipt-ocr)
@@ -6,25 +6,21 @@
 [![Python versions](https://img.shields.io/pypi/pyversions/receipt-ocr)](https://pypi.org/project/receipt-ocr/)
 [![License](https://img.shields.io/github/license/bhimrazy/receipt-ocr)](https://github.com/bhimrazy/receipt-ocr/blob/main/LICENSE)
 
+Open-source receipt OCR for Python. MIT licensed, runs with your own API key.
+
 <p>
   <a href="https://receipt-ocr.bhimraj.com.np/?utm_source=readme&utm_medium=referral&utm_campaign=receipt-ocr-oss&utm_content=banner">
-    <img src="https://raw.githubusercontent.com/bhimrazy/receipt-ocr/main/assets/hosted-app-banner.svg" alt="ReceiptOCR, the hosted web app: a sample receipt and the fields read from it. Start free." width="100%">
+    <picture>
+      <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/bhimrazy/receipt-ocr/main/assets/hosted-app-banner-light.svg">
+      <img src="https://raw.githubusercontent.com/bhimrazy/receipt-ocr/main/assets/hosted-app-banner.svg" alt="ReceiptOCR, a separate hosted web app: a sample receipt next to the fields read from it. Free plan, 50 scans a month, no card." width="720">
+    </picture>
   </a>
 </p>
 
 <!-- site:start -->
-Receipt OCR turns a photo of a receipt into structured JSON: merchant, address, date, time, total and line items. It sends the image to a vision model through any OpenAI-compatible API, and it works as a CLI, a Python library or a small web service. A separate Tesseract module reads the raw text without an LLM.
+Receipt OCR is a Python library and CLI that turns a photo of a receipt into structured JSON: merchant, address, date, time, total and line items. It sends the image to a vision model through an OpenAI-compatible API (OpenAI, Gemini, Groq and others), and also runs as a small FastAPI service. This repo also holds a separate Tesseract module that reads raw text without an LLM.
 
-Prefer not to install anything? The hosted app, [ReceiptOCR](https://receipt-ocr.bhimraj.com.np), reads receipts in the browser.
-
-![The Tesseract path in five steps: the original receipt photo, Canny edge detection, the receipt outline found, the cropped receipt, and the raw text Tesseract reads from it](https://raw.githubusercontent.com/bhimrazy/receipt-ocr/main/assets/tesseract-pipeline.jpg)
-
-## Features
-
-- Structured JSON from a receipt photo, with a default schema or your own
-- Any OpenAI-compatible provider: OpenAI, Gemini, Groq, or another endpoint set with `OPENAI_BASE_URL`
-- A CLI, a Python API, and a FastAPI service with a Dockerfile
-- A Tesseract module for raw text, with its own CLI and Docker service
+Prefer not to install anything? [ReceiptOCR](https://receipt-ocr.bhimraj.com.np) is a separate hosted app with a free plan.
 
 ## Quick start
 
@@ -37,6 +33,13 @@ receipt-ocr path/to/receipt.jpg
 ```
 
 The model defaults to `gpt-6-luna`. Set `OPENAI_MODEL` to use another one.
+
+## Features
+
+- Structured JSON from a receipt photo, with a default schema or your own
+- OpenAI-compatible providers: OpenAI, Gemini, Groq, or another endpoint set with `OPENAI_BASE_URL`
+- A CLI, a Python API, and a FastAPI service with a Dockerfile
+- A Tesseract module for raw text, with its own CLI and Docker service (in this repo, not the pip package)
 
 ## Usage
 
@@ -115,8 +118,8 @@ Sample output for [`images/receipt.jpg`](https://github.com/bhimrazy/receipt-ocr
 from receipt_ocr.processors import ReceiptProcessor
 from receipt_ocr.providers import OpenAIProvider
 
-# Without arguments, the provider reads OPENAI_API_KEY and OPENAI_BASE_URL
-provider = OpenAIProvider(api_key="your_api_key", base_url="your_base_url")
+provider = OpenAIProvider()  # reads OPENAI_API_KEY and OPENAI_BASE_URL
+# or: OpenAIProvider(api_key="...", base_url="...")
 processor = ReceiptProcessor(provider)
 
 json_schema = {
@@ -232,6 +235,8 @@ Interactive API docs are at `http://localhost:8000/docs` while the service runs.
 
 The `receipt_ocr` package (`src/receipt_ocr/`) resizes the image to at most 1080 px on its longest side, sends it to the model with a prompt built from your schema, and parses the JSON in the reply.
 
+![The Tesseract path in five steps: the original receipt photo, Canny edge detection, the receipt outline found, the cropped receipt, and the raw text Tesseract reads from it](https://raw.githubusercontent.com/bhimrazy/receipt-ocr/main/assets/tesseract-pipeline.jpg)
+
 The `tesseract_ocr` module (`src/tesseract_ocr/`) takes the steps in the image above: it finds the receipt's outline with OpenCV edge detection, crops and straightens it, and runs Tesseract on the result. It returns raw text, not JSON. More in [its README](https://github.com/bhimrazy/receipt-ocr/blob/main/src/tesseract_ocr/README.md).
 
 Run it locally (needs [Tesseract](https://tesseract-ocr.github.io/tessdoc/Installation.html) and `pip install -r src/tesseract_ocr/requirements.txt`):
@@ -244,7 +249,7 @@ Use a well-lit photo where all four edges of the receipt are visible, so the out
 
 <img src="https://raw.githubusercontent.com/bhimrazy/receipt-ocr/main/assets/receipt-outline.jpg" alt="A receipt photographed on a wooden table, with its detected outline drawn in green around all four edges" width="300">
 
-Or run it as a service and post an image to `http://localhost:8000/ocr/`:
+Or run it as a service and post an image to `http://localhost:8000/ocr/`. It uses the same port as the web service above, so stop that one first:
 
 ```bash
 docker compose -f src/tesseract_ocr/docker-compose.yml up
@@ -257,64 +262,47 @@ curl -X POST "http://localhost:8000/ocr/" \
 
 ## Troubleshooting
 
-**Common Issues and Solutions:**
+- **API key errors:** check that `OPENAI_API_KEY` is set and that the account has credit. The provider's dashboard shows the key's status.
 
-- **API Key Errors:** Ensure your `OPENAI_API_KEY` is set correctly and has sufficient credits. Check the provider's dashboard for key status.
+- **Model not found:** check `OPENAI_MODEL` against your provider's model list, for example [OpenAI's models](https://developers.openai.com/api/docs/models). Providers retire models often.
 
-- **Model Not Found:** Verify the `OPENAI_MODEL` matches available models for your provider. For OpenAI, check https://developers.openai.com/api/docs/models.
+- **Poor results:** use a sharp, well-lit photo taken straight on, with the whole receipt in frame.
 
-- **Poor OCR Results:** Use high-quality, well-lit images. Ensure receipt text is clear and not skewed.
+- **Installation fails:** upgrade pip first with `pip install --upgrade pip`.
 
-- **Installation Issues:** If `pip install receipt-ocr` fails, try `pip install --upgrade pip` first.
-
-- **Docker Issues:** Ensure Docker is running and port 8000 is free.
+- **Docker errors:** check that Docker is running and that port 8000 is free.
 
 For more help, start a [GitHub Discussion](https://github.com/bhimrazy/receipt-ocr/discussions) to ask questions, or create a [new issue](https://github.com/bhimrazy/receipt-ocr/issues) if you found a bug.
 
 ## Contributing
 
-We welcome contributions to the Receipt OCR Engine! To contribute, please follow these steps:
+Contributions are welcome. Open an issue first for larger changes.
 
-1.  **Fork the repository** and clone it to your local machine.
-2.  **Create a new branch** for your feature or bug fix.
-3.  **Set up your development environment**:
+1. Fork the repo and create a branch.
+2. [Install uv](https://docs.astral.sh/uv/getting-started/installation/), then set up the environment:
 
-    ```bash
-    # Navigate to the project root
-    cd receipt-ocr
+   ```bash
+   uv sync
+   ```
 
-    # Install uv
-    curl -LsSf https://astral.sh/uv/install.sh | sh # OR pip install uv
+3. Run the tests:
 
-    # Create and activate a virtual environment
-    uv venv --python=3.12
-    source .venv/bin/activate  # For Windows, use .venv\Scripts\activate
+   ```bash
+   uv run pytest tests/receipt_ocr
 
-    # Install development and test dependencies
-    uv sync --all-extras --dev
-    uv pip install -e.
-    
-    # Optional: Install requirements for the tesseract_ocr module
-    uv pip install -r src/tesseract_ocr/requirements.txt
-    ```
+   # The Tesseract module needs Tesseract installed and its own requirements
+   uv pip install -r src/tesseract_ocr/requirements.txt
+   uv run pytest tests/tesseract_ocr
+   ```
 
-4.  **Make your changes** and ensure they adhere to the project's coding style.
-5.  **Run tests** to ensure your changes haven't introduced any regressions:
-    ```bash
-    # Run tests for the receipt_ocr module
-    uv run pytest tests/receipt_ocr
-    
-    # Run tests for the tesseract_ocr module  
-    uv run pytest tests/tesseract_ocr
-    ```
-6.  **Run linting and formatting checks**:
-    ```bash
-    uvx ruff check .
-    uvx ruff format .
-    ```
-7.  **Commit your changes** with a clear and concise commit message.
-8.  **Push your branch** to your forked repository.
-9.  **Open a Pull Request** to the `main` branch of the upstream repository, describing your changes in detail.
+4. Lint and format:
+
+   ```bash
+   uvx ruff check .
+   uvx ruff format .
+   ```
+
+5. Open a pull request against `main`.
 
 ## Star History
 

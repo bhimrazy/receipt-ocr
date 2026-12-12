@@ -1,5 +1,5 @@
 __version__ = "0.4.0"
-__docs__ = "A package for extracting structured data from receipts."
+__docs__ = "Receipt OCR: extract structured JSON from receipt images with OpenAI-compatible vision models. CLI and Python library."
 __author__ = "Bhimraj Yadav"
 __author_email__ = "bhimrajyadav977@gmail.com"
 __license__ = "MIT"

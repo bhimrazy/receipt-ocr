@@ -4,9 +4,22 @@ requires = [ "hatchling" ]
 
 [project]
 name = "receipt-ocr"
-description = "A package for extracting structured data from receipts."
+description = "Receipt OCR: extract structured JSON from receipt images with OpenAI-compatible vision models. CLI and Python library."
 readme = "README.md"
-keywords = [ "llm", "ocr", "receipts", "tesseract" ]
+keywords = [
+  "data-extraction",
+  "json",
+  "llm",
+  "ocr",
+  "openai",
+  "receipt",
+  "receipt-ocr",
+  "receipt-parser",
+  "receipt-scanner",
+  "receipts",
+  "structured-output",
+  "vision",
+]
 license = { file = "LICENSE" }
 authors = [ { name = "Bhimraj Yadav", email = "bhimrajyadav977@gmail.com" } ]
 requires-python = ">=3.10"
@@ -23,7 +36,10 @@ classifiers = [
   "Programming Language :: Python :: 3.12",
   "Programming Language :: Python :: 3.13",
   "Programming Language :: Python :: 3.14",
+  "Programming Language :: Python :: 3.15",
+  "Topic :: Office/Business :: Financial :: Accounting",
   "Topic :: Scientific/Engineering :: Artificial Intelligence",
+  "Topic :: Scientific/Engineering :: Image Recognition",
   "Topic :: Scientific/Engineering :: Information Analysis",
   "Topic :: Software Development :: Libraries :: Python Modules",
 ]
@@ -51,6 +67,10 @@ version.pattern = '__version__ = "(?P<version>.+)"'
 required-version = ">=0.13"
 # Exact build backend for uv builds (CI and release); pip users building the sdist are not constrained
 build-constraint-dependencies = [ "hatchling==1.33.0" ]
+
+[tool.pyproject-fmt]
+# pyproject-fmt rewrites the Python classifiers up to this version
+max_supported_python = "3.15"
 
 [tool.pytest]
 ini_options.pythonpath = [ "src" ]
