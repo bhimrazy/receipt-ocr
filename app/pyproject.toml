@@ -19,3 +19,7 @@ dependencies = [
   "python-multipart==0.0.32",
   "receipt-ocr>=0.2.2",
 ]
+
+# uv before 0.13 rewrites uv.lock in a different format; Dependabot bundles 0.13.x
+[tool.uv]
+required-version = ">=0.13"

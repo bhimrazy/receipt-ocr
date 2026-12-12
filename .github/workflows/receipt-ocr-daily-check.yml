@@ -38,6 +38,8 @@ jobs:
         if: env.HAS_API_KEY == 'true'
         uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
+          # Exact uv for every run; bump with the Docker images (no Dependabot support for this input)
+          version: "0.13.13"
           python-version: "3.12"
           enable-cache: false
 
