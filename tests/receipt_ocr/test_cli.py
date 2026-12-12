@@ -57,6 +57,7 @@ def test_main_with_custom_schema(
         str(image_path),
         {"type": "object", "properties": {"test": {"type": "string"}}},
         "gpt-4",
+        temperature=None,
     )
     mock_print.assert_called_once_with(json.dumps({"test": "value"}, indent=4))
 
@@ -146,3 +147,21 @@ def test_dotenv_is_loaded_from_working_directory(tmp_path):
         check=True,
     )
     assert result.stdout.strip() == "found"
+
+
+@patch("receipt_ocr.cli.ReceiptProcessor")
+@patch("receipt_ocr.cli.OpenAIProvider")
+def test_main_passes_temperature(mock_provider_class, mock_processor_class, tmp_path):
+    mock_processor_instance = MagicMock()
+    mock_processor_instance.process_receipt.return_value = {}
+    mock_processor_class.return_value = mock_processor_instance
+    image_path = tmp_path / "test.png"
+    image_path.write_bytes(b"dummy")
+
+    with patch("sys.argv", ["cli.py", str(image_path), "--temperature", "0.2"]):
+        with patch("builtins.print"):
+            main()
+
+    assert mock_processor_instance.process_receipt.call_args.kwargs == {
+        "temperature": 0.2
+    }

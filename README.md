@@ -36,19 +36,19 @@ export OPENAI_API_KEY="your_openai_api_key_here"
 receipt-ocr path/to/receipt.jpg
 ```
 
-The model defaults to `gpt-4.1`. Set `OPENAI_MODEL` to use another one.
+The model defaults to `gpt-6-luna`. Set `OPENAI_MODEL` to use another one.
 
 ## Usage
 
 ### Providers
 
-Set these in your shell, or in a `.env` file in the project root. Any provider with an OpenAI-compatible API works; the model must accept images.
+Set these in your shell. The CLI also reads a `.env` file in the folder you run it from; the Python library does not load `.env`. Any provider with an OpenAI-compatible Chat Completions API works, as long as the model accepts images.
 
 - **OpenAI** ([API keys](https://platform.openai.com/api-keys)):
 
   ```bash
   OPENAI_API_KEY="your_openai_api_key_here"
-  OPENAI_MODEL="gpt-4.1"
+  OPENAI_MODEL="gpt-6-luna"
   ```
 
 - **Gemini** ([API keys](https://aistudio.google.com/app/apikey)):
@@ -56,16 +56,18 @@ Set these in your shell, or in a `.env` file in the project root. Any provider w
   ```bash
   OPENAI_API_KEY="your_gemini_api_key_here"
   OPENAI_BASE_URL="https://generativelanguage.googleapis.com/v1beta/openai/"
-  OPENAI_MODEL="gemini-2.5-pro"
+  OPENAI_MODEL="gemini-3.8-flash"
   ```
 
-- **Groq** ([API keys](https://console.groq.com/keys)). Pick a model from [Groq's vision models](https://console.groq.com/docs/vision):
+- **Groq** ([API keys](https://console.groq.com/keys)). Other options are on [Groq's vision models](https://console.groq.com/docs/vision) page:
 
   ```bash
   OPENAI_API_KEY="your_groq_api_key_here"
   OPENAI_BASE_URL="https://api.groq.com/openai/v1"
-  OPENAI_MODEL="a_groq_vision_model"
+  OPENAI_MODEL="qwen/qwen3.8-27b"
   ```
+
+Model names change often. Check the provider's model list if a request fails with "model not found".
 
 ### CLI
 
@@ -73,7 +75,7 @@ Set these in your shell, or in a `.env` file in the project root. Any provider w
 receipt-ocr images/receipt.jpg
 ```
 
-Options: `--schema_path` for a custom JSON schema file, `--model`, `--api_key` and `--base_url` to override the environment.
+Options: `--schema_path` for a custom JSON schema file, `--temperature` to set the sampling temperature, and `--model`, `--api_key` and `--base_url` to override the environment.
 
 Sample output for [`images/receipt.jpg`](https://github.com/bhimrazy/receipt-ocr/blob/main/images/receipt.jpg):
 
@@ -132,21 +134,23 @@ json_schema = {
     ],
 }
 
-result = processor.process_receipt("path/to/receipt.jpg", json_schema, "gpt-4.1")
+result = processor.process_receipt("path/to/receipt.jpg", json_schema, "gpt-6-luna")
 print(result)
 ```
 
 `process_receipt` also takes `response_format_type`:
 
-- `"json_object"` (default): a JSON object
-- `"json_schema"`: OpenAI structured outputs; pass a full JSON Schema
-- `"text"`: plain text
+- `"json_object"` (default): JSON mode
+- `"json_schema"`: structured outputs; pass a full JSON Schema
+- `"text"`: no JSON mode, for providers that reject it. The prompt still asks for JSON, and the reply is parsed as JSON.
+
+It also takes `temperature`. The library sends it only when you set it, because some models reject any value other than their default. Versions before 0.5 always sent `0.2`; pass `temperature=0.2` to keep that.
 
 ```python
 result = processor.process_receipt(
     "path/to/receipt.jpg",
     json_schema,
-    "gpt-4.1",
+    "gpt-6-luna",
     response_format_type="json_object",
 )
 ```
@@ -191,7 +195,7 @@ json_schema = {
 }
 ```
 
-See OpenAI's [structured outputs guide](https://platform.openai.com/docs/guides/structured-outputs).
+See OpenAI's [structured outputs guide](https://developers.openai.com/api/docs/guides/structured-outputs).
 
 </details>
 
@@ -257,7 +261,7 @@ curl -X POST "http://localhost:8000/ocr/" \
 
 - **API Key Errors:** Ensure your `OPENAI_API_KEY` is set correctly and has sufficient credits. Check the provider's dashboard for key status.
 
-- **Model Not Found:** Verify the `OPENAI_MODEL` matches available models for your provider. For OpenAI, check https://platform.openai.com/docs/models.
+- **Model Not Found:** Verify the `OPENAI_MODEL` matches available models for your provider. For OpenAI, check https://developers.openai.com/api/docs/models.
 
 - **Poor OCR Results:** Use high-quality, well-lit images. Ensure receipt text is clear and not skewed.
 
