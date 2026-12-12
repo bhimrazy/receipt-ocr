@@ -1,85 +1,65 @@
 # Receipt OCR API
 
-A **FastAPI** service that extracts structured data from receipt images using **Large Language Models (LLMs)**.
+A [FastAPI](https://fastapi.tiangolo.com/) service that wraps the [`receipt-ocr`](https://pypi.org/project/receipt-ocr/) package: post a receipt image, get structured JSON back from any OpenAI-compatible vision model.
 
-## Features
+## Run with Docker
 
-- **LLM-powered extraction**: Uses OpenAI-compatible APIs for accurate receipt parsing
-- **Structured JSON output**: Returns merchant info, line items, totals, and dates
-- **Custom schemas**: Support for custom JSON schemas
-- **File validation**: Validates image files and sizes (max 5MB)
-- **RESTful API**: Clean FastAPI endpoints with automatic documentation
-
-## Get Started Quickly
-
-### 1. Install Dependencies
+From the repo root:
 
 ```bash
-# Install uv (if not already installed)
-pip install uv
-
-# Install dependencies
-uv sync
+cp app/.env.example app/.env   # then set OPENAI_API_KEY, and OPENAI_BASE_URL and OPENAI_MODEL if needed
+docker compose -f app/docker-compose.yml up
 ```
 
-### 2. Set Environment Variables
+## Run without Docker
 
-Create a `.env` file in the project root:
-
-```bash
-OPENAI_API_KEY="your_openai_api_key_here"
-OPENAI_MODEL="gpt-4o"
-OPENAI_BASE_URL="https://api.openai.com/v1"  # Optional
-```
-
-# Run the API
+The service reads its settings from environment variables and does not load `.env` itself, so export them first:
 
 ```bash
-# Using uv run
-uv run fastapi run server.py
-
-# Or using Docker (from app directory)
 cd app
-docker compose up
+uv sync --locked
+
+export OPENAI_API_KEY="your_api_key"
+# Optional:
+# export OPENAI_BASE_URL="https://api.openai.com/v1"
+# export OPENAI_MODEL="gpt-4.1"
+
+uv run fastapi run server.py --port 8000
 ```
 
-### 4. Test the API
+| Variable | Required | Default |
+|---|---|---|
+| `OPENAI_API_KEY` | yes | |
+| `OPENAI_BASE_URL` | no | the OpenAI API |
+| `OPENAI_MODEL` | no | `gpt-4.1` |
+
+## Endpoints
+
+- `GET /`: service info and the list of endpoints
+- `GET /health`: returns `{"status": "ok", "service": "receipt-ocr-api"}`
+- `POST /ocr/`: a receipt image as `file` (any `image/*` type, up to 5 MB) and an optional `json_schema` form field holding a JSON string
 
 ```bash
-# Health check
 curl http://localhost:8000/health
 
-# Process a receipt (default schema)
+# Default schema
 curl -X POST "http://localhost:8000/ocr/" \
   -F "file=@path/to/receipt.jpg"
 
-# Process with custom schema
+# Custom schema
 curl -X POST "http://localhost:8000/ocr/" \
   -F "file=@path/to/receipt.jpg" \
   -F 'json_schema={"merchant": "string", "total": "number"}'
 ```
 
-## API Endpoints
+With the default schema the response looks like this:
 
-### `GET /`
-Returns API information and available endpoints.
-
-### `GET /health`
-Health check endpoint.
-
-### `POST /ocr/`
-Extract structured data from a receipt image.
-
-**Parameters:**
-- `file` (required): Receipt image file (JPEG, PNG, etc., max 5MB)
-- `json_schema` (optional): Custom JSON schema as dictionary
-
-**Response:**
 ```json
 {
   "merchant_name": "Store Name",
   "merchant_address": "123 Main St",
   "transaction_date": "2024-01-01",
+  "transaction_time": "12:30",
   "total_amount": 25.99,
   "line_items": [
     {
@@ -91,29 +71,22 @@ Extract structured data from a receipt image.
 }
 ```
 
-## Configuration
+Errors: `400` for a non-image file or invalid `json_schema`, `413` for an image over 5 MB, `500` if the model call fails.
 
-The API uses the following environment variables:
+Interactive API docs are at `http://localhost:8000/docs` while the service runs.
 
-- `OPENAI_API_KEY`: Your OpenAI API key (required)
-- `OPENAI_MODEL`: Model to use (default: "gpt-4o")
-- `OPENAI_BASE_URL`: Custom API base URL (optional)
-
-## Development
-
-### API Documentation
-
-When running, visit `http://localhost:8000/docs` for interactive Swagger UI documentation.
-
-### Project Structure
+## Files
 
 ```
 app/
-├── server.py          # FastAPI application
-├── pyproject.toml     # Dependencies and build config
-└── README.md         # This file
+├── server.py           # FastAPI application
+├── Dockerfile
+├── docker-compose.yml
+├── .env.example
+├── pyproject.toml
+└── uv.lock
 ```
 
 ## License
 
-MIT License
+MIT, like the rest of the repo.
