@@ -30,7 +30,7 @@ Prefer not to install anything? [ReceiptOCR](https://receipt-ocr.bhimraj.com.np)
 
 ## Quick start
 
-Needs Python 3.10 or later and an API key.
+Needs Python 3.11 or later and an API key.
 
 ```bash
 pip install receipt-ocr

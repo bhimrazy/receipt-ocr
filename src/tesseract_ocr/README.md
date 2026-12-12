@@ -6,7 +6,7 @@ A small OpenCV + [Tesseract](https://github.com/tesseract-ocr/tesseract) pipelin
 
 ## Requirements
 
-- Python 3.10 or newer
+- Python 3.11 or newer
 - [Tesseract](https://tesseract-ocr.github.io/tessdoc/Installation.html) on your `PATH` (not needed for Docker)
 - Docker with Compose, to run it as a service
 
