@@ -1,3 +1,6 @@
+import os
+import subprocess
+import sys
 import json
 from unittest.mock import patch, MagicMock
 from receipt_ocr.cli import main
@@ -121,3 +124,25 @@ def test_main_with_api_key_and_base_url(
     mock_provider_class.assert_called_once_with(
         api_key="test_key", base_url="http://test.com"
     )
+
+
+def test_dotenv_is_loaded_from_working_directory(tmp_path):
+    work_dir = tmp_path / "work"
+    work_dir.mkdir()
+    (work_dir / ".env").write_text("RECEIPT_OCR_DOTENV_CHECK=found\n")
+    # Run a script file, like the installed command does. With "python -c",
+    # python-dotenv already searches the working directory and hides the bug.
+    script = tmp_path / "run.py"
+    script.write_text(
+        "import os, receipt_ocr.cli\nprint(os.getenv('RECEIPT_OCR_DOTENV_CHECK'))\n"
+    )
+    env = {k: v for k, v in os.environ.items() if k != "RECEIPT_OCR_DOTENV_CHECK"}
+    result = subprocess.run(
+        [sys.executable, str(script)],
+        cwd=work_dir,
+        env=env,
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    assert result.stdout.strip() == "found"

@@ -2,13 +2,15 @@ import argparse
 import json
 import os
 
-from dotenv import load_dotenv
+from dotenv import find_dotenv, load_dotenv
 
 from receipt_ocr.constants import _DEFAULT_OPENAI_MODEL
 from receipt_ocr.processors import ReceiptProcessor
 from receipt_ocr.providers import OpenAIProvider
 
-load_dotenv()
+# usecwd=True searches from the folder the command is run in. Without it,
+# python-dotenv searches from this file, so a .env there is not found.
+load_dotenv(find_dotenv(usecwd=True))
 
 
 def main():
