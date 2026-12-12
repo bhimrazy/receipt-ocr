@@ -12,15 +12,14 @@ Open source and MIT licensed. A CLI, a Python library and a FastAPI service, run
 [![Python versions](https://img.shields.io/pypi/pyversions/receipt-ocr)](https://pypi.org/project/receipt-ocr/)
 [![License](https://img.shields.io/github/license/bhimrazy/receipt-ocr)](https://github.com/bhimrazy/receipt-ocr/blob/main/LICENSE)
 
-<br>
-<br>
-
+<p>
 <a href="https://receipt-ocr.bhimraj.com.np/?utm_source=readme&utm_medium=referral&utm_campaign=receipt-ocr-oss&utm_content=banner">
   <picture>
     <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/bhimrazy/receipt-ocr/main/assets/hosted-app-banner-light.svg">
     <img src="https://raw.githubusercontent.com/bhimrazy/receipt-ocr/main/assets/hosted-app-banner.svg" alt="ReceiptOCR, a separate hosted web app: a sample receipt next to the fields read from it. Free plan, 50 scans a month, no card." width="720">
   </picture>
 </a>
+</p>
 
 </div>
 
