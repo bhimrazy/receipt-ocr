@@ -19,10 +19,6 @@ FROM base AS builder
 # Install uv
 COPY --from=uv /uv /bin/uv
 
-# requirements.txt is unpinned: skip releases newer than this (supply-chain guard).
-# Build-time only; override with --build-arg UV_EXCLUDE_NEWER=...
-ARG UV_EXCLUDE_NEWER="2 days"
-
 # Create a virtual environment
 RUN uv venv /opt/venv
 
@@ -33,7 +29,8 @@ ENV PATH="/opt/venv/bin:$PATH"
 COPY requirements.txt .
 
 # Install dependencies
-RUN uv pip install --no-cache-dir -r requirements.txt
+# Exact pins with hashes, compiled from requirements.in
+RUN uv pip install --no-cache-dir --require-hashes -r requirements.txt
 
 # ---- Runner ----
 FROM base AS runner

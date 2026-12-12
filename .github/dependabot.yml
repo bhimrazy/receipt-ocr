@@ -33,6 +33,10 @@ updates:
       interval: "weekly"
     cooldown:
       default-days: 7
+    # Moving to a new Python minor (e.g. 3.12 to 3.15) can break wheels, so do it by hand
+    ignore:
+      - dependency-name: "python"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
     groups:
       docker:
         patterns: ["*"]
