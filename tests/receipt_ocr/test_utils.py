@@ -89,3 +89,18 @@ def test_encode_image_applies_exif_orientation():
 
     decoded = Image.open(io.BytesIO(base64.b64decode(encoded)))
     assert decoded.size == (10, 20)
+
+
+def test_encode_image_exif_on_pil_image_does_not_mutate_input():
+    image = Image.new("RGB", (20, 10), color="white")
+    exif = image.getexif()
+    exif[0x0112] = 6
+    buffer = io.BytesIO()
+    image.save(buffer, format="JPEG", exif=exif)
+    pil_image = Image.open(io.BytesIO(buffer.getvalue()))
+
+    encoded = encode_image_to_base64(pil_image)
+
+    decoded = Image.open(io.BytesIO(base64.b64decode(encoded)))
+    assert decoded.size == (10, 20)
+    assert pil_image.size == (20, 10)

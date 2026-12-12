@@ -75,7 +75,7 @@ Model names change often. Check the provider's model list if a request fails wit
 receipt-ocr images/receipt.jpg
 ```
 
-Options: `--schema_path` for a custom JSON schema file, `--model`, `--api_key` and `--base_url` to override the environment.
+Options: `--schema_path` for a custom JSON schema file, `--temperature` to set the sampling temperature, and `--model`, `--api_key` and `--base_url` to override the environment.
 
 Sample output for [`images/receipt.jpg`](https://github.com/bhimrazy/receipt-ocr/blob/main/images/receipt.jpg):
 
@@ -144,7 +144,7 @@ print(result)
 - `"json_schema"`: structured outputs; pass a full JSON Schema
 - `"text"`: no JSON mode, for providers that reject it. The prompt still asks for JSON, and the reply is parsed as JSON.
 
-It also takes `temperature`. The library sends it only when you set it, because some models reject any value other than their default.
+It also takes `temperature`. The library sends it only when you set it, because some models reject any value other than their default. Versions before 0.5 always sent `0.2`; pass `temperature=0.2` to keep that.
 
 ```python
 result = processor.process_receipt(

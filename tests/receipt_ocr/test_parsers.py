@@ -78,3 +78,20 @@ def test_parse_code_block_variants(parser, response):
 
 def test_parse_none(parser):
     assert "error" in parser.parse(None)
+
+
+@pytest.mark.parametrize(
+    "response",
+    [
+        'Here is the data:\n```json\n{"merchant_name": "Test Merchant"}\n```',
+        '```json\n{"merchant_name": "Test Merchant"}\n```\nLet me know if you need more.',
+        'Sure. {"merchant_name": "Test Merchant"} Done.',
+    ],
+)
+def test_parse_text_around_json(parser, response):
+    assert parser.parse(response) == {"merchant_name": "Test Merchant"}
+
+
+def test_parse_code_fence_inside_string(parser):
+    response = '```json\n{"note": "use ``` for code"}\n```'
+    assert parser.parse(response) == {"note": "use ``` for code"}

@@ -44,8 +44,10 @@ class ReceiptProcessor:
         response = self.provider.get_response(
             image_path, json_schema, model, response_format_type, **extra
         )
-        message = response.choices[0].message
-        if message.content is None:
-            refusal = getattr(message, "refusal", None)
-            return {"error": f"The model returned no content: {refusal or 'empty'}"}
-        return self.parser.parse(message.content)
+        choice = response.choices[0]
+        if not choice.message.content:
+            reason = getattr(choice.message, "refusal", None) or (
+                f"finish_reason={getattr(choice, 'finish_reason', None)}"
+            )
+            return {"error": f"The model returned no content ({reason})."}
+        return self.parser.parse(choice.message.content)
