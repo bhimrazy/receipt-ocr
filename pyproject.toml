@@ -19,6 +19,7 @@ keywords = [
   "receipts",
   "structured-output",
   "vision",
+  "vision-llm",
 ]
 license = { file = "LICENSE" }
 authors = [ { name = "Bhimraj Yadav", email = "bhimrajyadav977@gmail.com" } ]

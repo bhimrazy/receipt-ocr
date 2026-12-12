@@ -4,7 +4,7 @@
 
 **Turn receipt photos into structured JSON with vision LLMs.**
 
-Open source and MIT licensed. A CLI, a Python library and a FastAPI service, running with your own API key.
+Open source and MIT licensed. A CLI, a Python library and a FastAPI service, running on your own API key with OpenAI, Gemini, Groq and others.
 
 [![Build Status](https://github.com/bhimrazy/receipt-ocr/actions/workflows/receipt-ocr.yml/badge.svg)](https://github.com/bhimrazy/receipt-ocr/actions/workflows/receipt-ocr.yml)
 [![Code Coverage](https://codecov.io/gh/bhimrazy/receipt-ocr/branch/main/graph/badge.svg)](https://codecov.io/gh/bhimrazy/receipt-ocr)
