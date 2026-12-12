@@ -1,4 +1,4 @@
-__version__ = "0.4.0"
+__version__ = "0.5.0"
 __docs__ = "Receipt OCR: turn receipt photos into structured JSON with vision LLMs. CLI and Python library."
 __author__ = "Bhimraj Yadav"
 __author_email__ = "bhimrajyadav977@gmail.com"
