@@ -13,7 +13,7 @@ classifiers = [
 ]
 dependencies = [
   "fastapi[standard]==0.143",
-  "pillow==12.3",
+  "pillow==13",
   "python-dotenv==1.2.4",
   "python-multipart==0.0.32",
   "receipt-ocr>=0.2.2",
