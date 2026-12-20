@@ -12,10 +12,10 @@ classifiers = [
   "Programming Language :: Python :: 3.14",
 ]
 dependencies = [
-  "fastapi[standard]==0.143",
+  "fastapi[standard]==0.168",
   "pillow==12.3",
   "python-dotenv==1.2.4",
-  "python-multipart==0.0.32",
+  "python-multipart==0.0.34",
   "receipt-ocr>=0.2.2",
 ]
 
