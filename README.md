@@ -76,6 +76,14 @@ Set these in your shell. The CLI also reads a `.env` file in the folder you run 
   OPENAI_MODEL="qwen/qwen3.8-27b"
   ```
 
+- **Telnyx** ([API keys](https://portal.telnyx.com/#/app/api-keys)). Other options are on [Telnyx's models](https://developers.telnyx.com/docs/inference/models) page:
+
+  ```bash
+  OPENAI_API_KEY="your_telnyx_api_key_here"
+  OPENAI_BASE_URL="https://api.telnyx.com/v2/ai/openai"
+  OPENAI_MODEL="Qwen/Qwen3.8-27B"
+  ```
+
 Model names change often. Check the provider's model list if a request fails with "model not found".
 
 ### CLI
